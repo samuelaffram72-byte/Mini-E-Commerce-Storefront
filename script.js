@@ -1,3 +1,4 @@
+// Samuel Affram — Final (Capstone) Lab Project
 /* =========================================================================
    Mini Store — STARTER FILES
    Web Development I — Capstone Project
@@ -26,11 +27,13 @@
    of stock for this project. This object lets us layer that information on
    top of the real data, using product ids you can see by opening
    https://dummyjson.com/products yourself in a browser tab. */
+// These ids exist in BOTH the live API and products-fallback.json, and each
+// salePrice is lower than that product's real price in both.
 const demoOverrides = {
-  1: { onSale: true, salePrice: 89.99 },
+  2: { onSale: true, salePrice: 14.99 },
+  5: { onSale: true, salePrice: 6.99 },
   4: { inStock: false },
-  7: { onSale: true, salePrice: 15.99 },
-  14: { inStock: false },
+  8: { inStock: false },
 };
 
 let products = [];           // the fetched + merged catalog lives here once loaded
