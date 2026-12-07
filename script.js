@@ -170,6 +170,11 @@ const cart = {
   // in the cart panel. You shouldn't need to change this function; call it
   // (via this.render()) any time your cart state changes.
   render() {
+        // Clear an old checkout error (like "Your cart is empty") once the cart changes
+    if (checkoutMessage.classList.contains("checkout-error")) {
+      checkoutMessage.className = "checkout-message";
+      checkoutMessage.textContent = "";
+    }
     renderCartSummary(this.items, this.getTotal(), this.getItemCount());
   },
 };
@@ -437,6 +442,45 @@ checkoutForm.addEventListener("submit", (event) => {
   // TODO 6d: Empty the cart (cart.items = []), call cart.render(), and
   //          reset the form (checkoutForm.reset()) so it's ready for a
   //          fresh order next time.
+
+  // 6a: block checkout when the cart is empty
+  if (cart.items.length === 0) {
+    checkoutMessage.className = "checkout-message checkout-error";
+    checkoutMessage.textContent =
+      "Your cart is empty — add something before checking out.";
+    return;
+  }
+
+  // 6b: validate the form. Treat whitespace-only answers as empty too,
+  // since checkValidity() alone accepts a name of "   ".
+  const fields = [...checkoutForm.querySelectorAll("input, textarea")];
+  const invalidFields = fields.filter(
+    (field) => field.value.trim() === "" || !field.checkValidity()
+  );
+
+  if (!checkoutForm.checkValidity() || invalidFields.length > 0) {
+    const names = invalidFields.map((field) => field.labels[0].textContent);
+    checkoutMessage.className = "checkout-message checkout-error";
+    checkoutMessage.textContent = `Please check these fields: ${names.join(", ")}.`;
+    invalidFields[0].focus();
+    return;
+  }
+
+  // 6c: the order is good, so confirm it
+  const count = cart.getItemCount();
+  const total = cart.getTotal().toFixed(2);
+  const customerName = document.querySelector("#name").value.trim();
+
+  checkoutMessage.className = "checkout-message checkout-success";
+  checkoutMessage.textContent =
+    `Thanks, ${customerName}! Your order of ${count} item${count === 1 ? "" : "s"} ` +
+    `totaling $${total} has been placed.`;
+
+  // 6d: reset everything for the next order
+  cart.items = [];
+  cart.render();
+  checkoutForm.reset();
+
 });
 
 /* ---- Kick things off ----------------------------------------------------- */
