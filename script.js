@@ -74,8 +74,26 @@ const cart = {
    * See the README's "Add & Remove Patterns" section for a worked example
    * of this exact find-or-push pattern, applied to a different scenario.
    */
-  addItem(product) {
-    // TODO: your code here
+   addItem(product) {
+    if (!product.inStock) {
+      console.warn(`${product.name} is out of stock and can't be added.`);
+      return;
+    }
+
+    const existing = this.items.find((i) => i.id === product.id);
+
+    if (existing) {
+      existing.quantity++; // already in the cart: bump it
+    } else {
+      this.items.push({
+        id: product.id,
+        name: product.name,
+        price: effectivePrice(product), // sale price if it has one
+        quantity: 1,
+      });
+    }
+
+    this.render();
   },
 
   /**
