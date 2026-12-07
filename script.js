@@ -149,7 +149,7 @@ const cart = {
    */
   getTotal() {
     // TODO: replace this line
-    return 0;
+    return this.items.reduce((sum, i) => sum + i.price * i.quantity, 0);
   },
 
   /**
@@ -163,7 +163,7 @@ const cart = {
    */
   getItemCount() {
     // TODO: replace this line
-    return 0;
+    return this.items.reduce((sum, i) => sum + i.quantity, 0);
   },
 
   // Provided for you — this turns your `items` array into the actual HTML
@@ -314,6 +314,9 @@ function renderProducts(list) {
       <h3 class="product-name">${escapeHtml(product.name)}</h3>
       <p class="product-category">${escapeHtml(product.category)}</p>
       <p class="product-price">${priceHtml}</p>
+      <p class="product-stock ${product.inStock ? "in-stock" : "out-of-stock"}">
+        ${product.inStock ? "In stock" : "Out of stock"}
+      </p>
       <button class="add-to-cart-btn" data-id="${product.id}" ${product.inStock ? "" : "disabled"}>
         ${product.inStock ? "Add to Cart" : "Out of Stock"}
       </button>
