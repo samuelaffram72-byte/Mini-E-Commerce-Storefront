@@ -170,6 +170,7 @@ const cart = {
   // in the cart panel. You shouldn't need to change this function; call it
   // (via this.render()) any time your cart state changes.
   render() {
+    console.count("cart.render"); // Graduate Extension: should rise on every cart change
         // Clear an old checkout error (like "Your cart is empty") once the cart changes
     if (checkoutMessage.classList.contains("checkout-error")) {
       checkoutMessage.className = "checkout-message";
@@ -193,8 +194,11 @@ const checkoutMessage = document.querySelector("#checkout-message");
 /* =========================================================================
    FETCHING REAL PRODUCT DATA — already working, read this to understand it
    ========================================================================= */
+
+ 
 async function loadProducts() {
-  // Step 1: tell the visitor something is happening, and clear old content.
+  console.count("loadProducts"); // should stay at 1
+  // Step 1: tell the visitor something is happening, and clear old content. 
   statusMessage.textContent = "Loading products…";
   productGrid.innerHTML = "";
 
@@ -288,6 +292,7 @@ function getVisibleProducts() {
    RENDERING PRODUCTS — already working, read this to understand it
    ========================================================================= */
 function renderProducts(list) {
+  console.count("renderProducts"); // cart clicks must not raise this
   productGrid.innerHTML = "";
 
   if (list.length === 0) {
